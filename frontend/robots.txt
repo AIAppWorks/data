@@ -1,0 +1,18 @@
+# 允许所有搜索引擎爬取
+User-agent: *
+Allow: /
+
+# 禁止爬取后端 API 接口（保护数据安全）
+Disallow: /api/
+
+# 禁止爬取管理后台或私有路由
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /settings/
+
+# 禁止爬取临时文件或搜索结果页（防止权重分散）
+Disallow: /temp/
+Disallow: /search/
+
+# 重点：指明站点地图的位置，方便 Google 快速找到所有页面
+Sitemap: https://www.datadeepinsight.com/sitemap.xml

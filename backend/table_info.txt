@@ -1,0 +1,88 @@
+// 用户前端本地有user_id, 即为登录，没有用则为注册
+CREATE TABLE users (
+  user_id TEXT PRIMARY KEY,                 -- 用户唯一ID
+  username TEXT NOT NULL,                   -- 游客-aedm-202602272124
+  file_tree TEXT NOT NULL DEFAULT '{}',     -- 保存完整目录树(JSON)
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+); 
+
+
+
+
+CREATE TABLE files (
+  id TEXT PRIMARY KEY,                      -- file_id (UUID)
+  user_id TEXT NOT NULL,                    -- 所属用户
+  name TEXT NOT NULL,                       -- 文件名
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+  update_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+  FOREIGN KEY (user_id) 
+    REFERENCES users(user_id) 
+    ON DELETE CASCADE
+);
+CREATE INDEX idx_files_user ON files(user_id);
+
+
+CREATE TABLE sheets (
+  id TEXT PRIMARY KEY,                      -- sheet_id
+  file_id TEXT NOT NULL,                    -- 所属文件
+  sheet_name TEXT NOT NULL,                 -- Sheet1
+  sort_num INTEGER DEFAULT 0,               -- 排序
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+  update_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+  FOREIGN KEY (file_id) 
+    REFERENCES files(id) 
+    ON DELETE CASCADE
+);
+CREATE INDEX idx_sheets_file ON sheets(file_id);
+
+
+
+CREATE TABLE cells (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sheet_id TEXT NOT NULL,
+  row_idx INTEGER NOT NULL,
+  col_idx INTEGER NOT NULL,
+  cell_value TEXT,
+  cell_style TEXT,
+  cell_type TEXT,
+  display_value TEXT,
+
+  FOREIGN KEY (sheet_id) 
+    REFERENCES sheets(id) 
+    ON DELETE CASCADE,
+
+  UNIQUE(sheet_id, row_idx, col_idx)
+);
+-- 快速查询某个sheet
+CREATE INDEX idx_cells_sheet 
+ON cells(sheet_id);
+
+-- 按行加载区域时更快
+CREATE INDEX idx_cells_sheet_row 
+ON cells(sheet_id, row_idx);
+
+
+
+CREATE TABLE event_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id TEXT NOT NULL,
+  event_id TEXT,
+  event_time DATETIME NOT NULL,
+  ip TEXT NOT NULL,
+  s1 TEXT,
+  s2 TEXT,
+  s3 TEXT,
+  s4 TEXT,
+
+  FOREIGN KEY (user_id) 
+    REFERENCES users(user_id) 
+    ON DELETE CASCADE
+);
+
+CREATE INDEX idx_event_user_time 
+ON event_log(user_id, event_time);
+
+CREATE INDEX idx_event_event_id 
+ON event_log(event_id);

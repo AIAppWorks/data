@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+data_*.db
+logs/
+storage/
+.api.pid
+.env
+*.log
+.db
+.idea/
