@@ -54,7 +54,7 @@ export default function TreeNode({ node, style, dragHandle, tree }) {
       className={`
         flex items-center gap-1 min-h-[26px] h-full px-1.5 rounded cursor-pointer select-none
         transition-colors border border-transparent box-border
-        ${isSelected ? 'bg-cyan-50 text-[#0891b2] border-cyan-100' : 'hover:bg-slate-50 text-slate-700'}
+        ${isSelected ? 'bg-indigo-50 text-indigo-700 border-indigo-100' : 'hover:bg-slate-50 text-slate-700'}
       `}
       onClick={(e) => {
         if (!isEditing) node.handleClick(e);
@@ -91,10 +91,10 @@ export default function TreeNode({ node, style, dragHandle, tree }) {
         <Database size={12} className={`shrink-0 ${node.isOpen ? 'text-violet-500 fill-violet-500' : 'text-violet-500'}`} />
       )}
       {isFile && (
-        <FileSpreadsheet size={12} className={`shrink-0 ${isSelected ? 'text-[#0891b2]' : 'text-slate-400'}`} />
+        <FileSpreadsheet size={12} className={`shrink-0 ${isSelected ? 'text-indigo-600' : 'text-slate-400'}`} />
       )}
       {isTable && (
-        <Table2 size={12} className={`shrink-0 ${isSelected ? 'text-[#0891b2]' : 'text-slate-400'}`} />
+        <Table2 size={12} className={`shrink-0 ${isSelected ? 'text-indigo-600' : 'text-slate-400'}`} />
       )}
 
       {isEditing ? (
@@ -108,7 +108,7 @@ export default function TreeNode({ node, style, dragHandle, tree }) {
               if (e.key === 'Enter') handleSubmit(e);
               if (e.key === 'Escape') node.reset();
             }}
-            className="w-full text-[14px] border border-cyan-300 rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+            className="w-full text-[14px] border border-indigo-300 rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500"
           />
         </form>
       ) : (

@@ -135,7 +135,7 @@ export default function DataInsightStep({ rawData, fileId, isActive }) {
                 </thead>
                 <tbody>
                   {previewRows.slice(1).map((row, ri) => (
-                    <tr key={ri} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
+                    <tr key={ri} className="border-b border-slate-100 last:border-0 hover:bg-indigo-50/30 transition-colors duration-100">
                       {row.map((cell, ci) => (
                         <td
                           key={ci}
@@ -197,15 +197,15 @@ export default function DataInsightStep({ rawData, fileId, isActive }) {
                 <div
                   className={`inline-block rounded-2xl px-3 py-2 text-sm ${
                     m.from === 'user'
-                      ? 'bg-[#0ea5e9] text-white'
+                      ? 'bg-indigo-600 text-white'
                       : m.isError
                         ? 'bg-amber-100 text-amber-900'
-                        : 'bg-slate-100 text-slate-800'
+                        : 'bg-gray-50 text-gray-800 border border-gray-200'
                   }`}
                 >
                   {m.isLoading ? (
                     <span className="inline-flex items-center gap-2">
-                      <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
+                      <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-indigo-400 border-t-transparent" />
                       {t('insight.thinking')}
                     </span>
                   ) : (
@@ -218,7 +218,7 @@ export default function DataInsightStep({ rawData, fileId, isActive }) {
           <div className="border-t border-slate-200 p-2 flex items-center gap-2">
             <input
               type="text"
-              className="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+              className="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition-all duration-150"
               placeholder={t('insight.chatPlaceholder')}
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
@@ -233,7 +233,7 @@ export default function DataInsightStep({ rawData, fileId, isActive }) {
               type="button"
               onClick={handleSend}
               disabled={!chatInput.trim() || chatLoading}
-              className="px-3 py-2 text-sm rounded-lg bg-[#0ea5e9] text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#0284c7] transition-colors"
+              className="px-3 py-2 text-sm rounded-lg bg-indigo-600 text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-indigo-700 transition-all duration-150"
             >
               {t('common.send')}
             </button>

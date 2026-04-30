@@ -226,6 +226,18 @@ def me(request: Request):
     except Exception:
         raise HTTPException(401, "invalid token")
 
+    if payload.get("auth_method") == "email":
+        user_id = payload.get("user_id")
+        email = payload.get("email")
+        with Session(engine) as session:
+            user = session.get(User, user_id)
+            return JSONResponse({
+                "id": user_id,
+                "login": email,
+                "name": user.username if user else email.split("@")[0],
+                "avatar": user.avatar if user else None,
+            })
+
     return JSONResponse({
         "id": payload["github_id"],
         "login": payload["login"],

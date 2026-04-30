@@ -5,7 +5,7 @@ import React from "react";
 ======================= */
 
 function BarSimplePreview({ active }) {
-  const color = active ? "#16a34a" : "#9ca3af";
+  const color = active ? "#6366f1" : "#9ca3af";
 
   return (
     <svg width="60" height="40" viewBox="0 0 60 40">
@@ -18,7 +18,7 @@ function BarSimplePreview({ active }) {
 
 /* ✅ 折线图预览 */
 function LinePreview({ active }) {
-  const color = active ? "#16a34a" : "#9ca3af";
+  const color = active ? "#6366f1" : "#9ca3af";
 
   return (
     <svg width="60" height="40" viewBox="0 0 60 40">
@@ -41,7 +41,7 @@ function LinePreview({ active }) {
 }
 
 function PiePreview({ active }) {
-  const color = active ? "#16a34a" : "#9ca3af";
+  const color = active ? "#6366f1" : "#9ca3af";
   return (
     <svg width="60" height="40" viewBox="0 0 60 40">
       <circle cx="30" cy="20" r="14" fill="none" stroke={color} strokeWidth="3" />
@@ -51,7 +51,7 @@ function PiePreview({ active }) {
 }
 
 function BarHorizontalPreview({ active }) {
-  const color = active ? "#16a34a" : "#9ca3af";
+  const color = active ? "#6366f1" : "#9ca3af";
   return (
     <svg width="60" height="40" viewBox="0 0 60 40">
       <rect x="8" y="4" width="20" height="6" fill={color} rx="1" />
@@ -62,7 +62,7 @@ function BarHorizontalPreview({ active }) {
 }
 
 function RadarPreview({ active }) {
-  const color = active ? "#16a34a" : "#9ca3af";
+  const color = active ? "#6366f1" : "#9ca3af";
   return (
     <svg width="60" height="40" viewBox="0 0 60 40">
       <polygon points="30,4 50,14 46,32 14,32 10,14" fill="none" stroke={color} strokeWidth="2" />
@@ -106,7 +106,7 @@ export default function ChartTypeSelector({ selectedType, onSelect }) {
               border
               ${
                 isActive
-                  ? "border-green-600 bg-green-50"
+                  ? "border-indigo-500 bg-indigo-50"
                   : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
               }
             `}
@@ -114,7 +114,7 @@ export default function ChartTypeSelector({ selectedType, onSelect }) {
             <Preview active={isActive} />
             <span
               className={`text-[11px] mt-0.5 ${
-                isActive ? "text-green-600" : "text-gray-600"
+                isActive ? "text-indigo-600" : "text-gray-600"
               }`}
             >
               {type.label}

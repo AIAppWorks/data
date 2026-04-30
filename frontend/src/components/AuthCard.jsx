@@ -149,7 +149,7 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
     }
   }
 
-  const outerClass = isModal ? '' : 'min-h-screen flex items-center justify-center p-4 bg-neutral-50/80';
+  const outerClass = isModal ? '' : 'min-h-screen flex items-center justify-center p-4 bg-slate-50';
 
   if (forgotPassword) {
     return (
@@ -173,13 +173,13 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
                     onChange={(e) => setFpEmail(e.target.value)}
                     placeholder="请输入注册邮箱"
                     required
-                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-300 transition-colors"
+                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-colors"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-11 px-4 rounded-xl bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors disabled:opacity-50"
+                  className="w-full h-11 px-4 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-all duration-150 disabled:opacity-50"
                 >
                   {loading ? '发送中...' : '发送验证码'}
                 </button>
@@ -203,13 +203,13 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
                     placeholder="请输入 6 位验证码"
                     maxLength={6}
                     required
-                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-300 transition-colors text-center tracking-widest"
+                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-colors text-center tracking-widest"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-11 px-4 rounded-xl bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors disabled:opacity-50"
+                  className="w-full h-11 px-4 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-all duration-150 disabled:opacity-50"
                 >
                   {loading ? '验证中...' : '验证验证码'}
                 </button>
@@ -233,7 +233,7 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
                     placeholder="新密码（至少 8 位）"
                     minLength={8}
                     required
-                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-300 transition-colors"
+                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-colors"
                   />
                 </div>
                 <div>
@@ -244,13 +244,13 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
                     placeholder="确认新密码"
                     minLength={8}
                     required
-                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-300 transition-colors"
+                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-colors"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-11 px-4 rounded-xl bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors disabled:opacity-50"
+                  className="w-full h-11 px-4 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-all duration-150 disabled:opacity-50"
                 >
                   {loading ? '重置中...' : '重置密码'}
                 </button>
@@ -280,7 +280,7 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
             <button
               className={`flex-1 pb-3 text-sm font-medium transition-colors ${
                 activeTab === 'signin'
-                  ? 'text-neutral-900 border-b-2 border-neutral-900'
+                  ? 'text-indigo-600 border-b-2 border-indigo-600'
                   : 'text-neutral-400 hover:text-neutral-600'
               }`}
               onClick={() => { setActiveTab('signin'); setError(''); setSuccessMsg(''); setForgotPassword(false); }}
@@ -290,7 +290,7 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
             <button
               className={`flex-1 pb-3 text-sm font-medium transition-colors ${
                 activeTab === 'register'
-                  ? 'text-neutral-900 border-b-2 border-neutral-900'
+                  ? 'text-indigo-600 border-b-2 border-indigo-600'
                   : 'text-neutral-400 hover:text-neutral-600'
               }`}
               onClick={() => { setActiveTab('register'); setError(''); setSuccessMsg(''); }}
@@ -308,7 +308,7 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
                 <button
                   type="button"
                   onClick={() => { window.location.href = '/api/auth/github'; }}
-                  className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-xl bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors"
+                  className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-all duration-150"
                 >
                   <GitHubIcon className="w-5 h-5" />
                   Continue with GitHub
@@ -332,7 +332,7 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
                     onChange={(e) => setSignInEmail(e.target.value)}
                     placeholder="Email"
                     required
-                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-300 transition-colors"
+                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-colors"
                   />
                 </div>
                 <div>
@@ -342,13 +342,13 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
                     onChange={(e) => setSignInPassword(e.target.value)}
                     placeholder="Password"
                     required
-                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-300 transition-colors"
+                    className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-colors"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-11 px-4 rounded-xl bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors disabled:opacity-50"
+                  className="w-full h-11 px-4 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-all duration-150 disabled:opacity-50"
                 >
                   {loading ? '登录中...' : 'Sign in'}
                 </button>
@@ -372,7 +372,7 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
                   onChange={(e) => setRegEmail(e.target.value)}
                   placeholder="Email"
                   required
-                  className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-300 transition-colors"
+                  className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-colors"
                 />
               </div>
               <div>
@@ -383,13 +383,13 @@ export default function AuthCard({ onSuccess, mode = 'page', showGitHub = true }
                   placeholder="Password（至少 8 位）"
                   minLength={8}
                   required
-                  className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-300 transition-colors"
+                  className="w-full h-11 px-4 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-colors"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 px-4 rounded-xl bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors disabled:opacity-50"
+                className="w-full h-11 px-4 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-all duration-150 disabled:opacity-50"
               >
                 {loading ? '注册中...' : '注册'}
               </button>

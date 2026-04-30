@@ -71,7 +71,7 @@ export default function AddDatabaseModal({ open, onClose, onSubmit, defaultName 
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
               placeholder="在树中显示的名称"
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
             />
           </div>
           <div>
@@ -79,7 +79,7 @@ export default function AddDatabaseModal({ open, onClose, onSubmit, defaultName 
             <select
               value={form.dbType}
               onChange={(e) => setForm((f) => ({ ...f, dbType: e.target.value }))}
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
             >
               {DB_TYPES.map((opt) => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -92,7 +92,7 @@ export default function AddDatabaseModal({ open, onClose, onSubmit, defaultName 
               value={form.host}
               onChange={(e) => setForm((f) => ({ ...f, host: e.target.value }))}
               placeholder="127.0.0.1 或域名"
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
               required
             />
           </div>
@@ -105,7 +105,7 @@ export default function AddDatabaseModal({ open, onClose, onSubmit, defaultName 
               value={form.port}
               onChange={(e) => setForm((f) => ({ ...f, port: e.target.value }))}
               placeholder={form.dbType === 'mysql' ? '3306' : '5432'}
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
             />
           </div>
           <div>
@@ -114,7 +114,7 @@ export default function AddDatabaseModal({ open, onClose, onSubmit, defaultName 
               value={form.dbname}
               onChange={(e) => setForm((f) => ({ ...f, dbname: e.target.value }))}
               placeholder="数据库名称"
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
               required
             />
           </div>
@@ -124,7 +124,7 @@ export default function AddDatabaseModal({ open, onClose, onSubmit, defaultName 
               value={form.user}
               onChange={(e) => setForm((f) => ({ ...f, user: e.target.value }))}
               placeholder="登录用户名"
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
               required
             />
           </div>
@@ -135,12 +135,12 @@ export default function AddDatabaseModal({ open, onClose, onSubmit, defaultName 
               value={form.password}
               onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
               placeholder="登录密码"
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
               autoComplete="off"
             />
           </div>
           <div className="flex items-center gap-3 pt-2">
-            <button type="submit" className="px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2">
+            <button type="submit" className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
               确定
             </button>
             <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg border border-slate-200 text-slate-700 text-sm hover:bg-slate-50">

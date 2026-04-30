@@ -70,7 +70,7 @@ export default function UploadOptions({ onUpload }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3 bg-white p-3 rounded-xl shadow-sm">
-      <label className="flex items-center gap-2 px-1 py-1 bg-[#0891b2] text-white text-sm font-bold rounded-lg cursor-pointer hover:bg-[#087a96] transition-all shadow-md active:scale-95">
+      <label className="flex items-center gap-2 px-1 py-1 bg-indigo-600 text-white text-sm font-bold rounded-lg cursor-pointer hover:bg-indigo-700 transition-all duration-150 shadow-md active:scale-95">
         <FileUp size={16} />
         <span>导入数据 (CSV/Excel)</span>
         <input

@@ -137,36 +137,34 @@ export async function getCurrentUserInfo() {
   const token = typeof window !== 'undefined' ? window.localStorage.getItem('token') : null;
   if (!token) return null;
 
-  const url = `${API}/auth/me`;
-  const res = await fetch(url, {
-    method: 'GET',
-    headers: {
-      'Authorization': `Bearer ${token}`,
-    },
-  });
+  try {
+    const url = `${API}/auth/me`;
+    const res = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+    });
 
-  const text = await res.text();
-  let parsed = null;
-  if (text) {
-    try {
-      parsed = JSON.parse(text);
-    } catch (_) {
-      parsed = null;
+    if (!res.ok) {
+      return null;
     }
-  }
 
-  if (!res.ok) {
-    // token 失效等情况，前端只做降级处理
+    const parsed = await res.json();
+
+    if (parsed && typeof parsed.code === 'number') {
+      if (parsed.code !== 0) return null;
+      return parsed.data ?? null;
+    }
+
+    if (parsed && (parsed.id || parsed.login || parsed.name)) {
+      return parsed;
+    }
+
+    return null;
+  } catch (_) {
     return null;
   }
-
-  // 如果后端也是 { code, data } 格式，兼容一下
-  if (parsed && typeof parsed.code === 'number') {
-    if (parsed.code !== 0) return null;
-    return parsed.data ?? null;
-  }
-
-  return parsed;
 }
 
 /** 获取当前用户 Token 使用记录（需登录）GET /api/user/usage */

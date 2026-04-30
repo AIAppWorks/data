@@ -214,7 +214,7 @@ export default function UploadPage() {
                   <button
                     type="button"
                     onClick={() => openLoginModal()}
-                    className="px-5 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-700 transition-colors"
+                    className="px-5 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-all duration-150"
                   >
                     立即登录
                   </button>

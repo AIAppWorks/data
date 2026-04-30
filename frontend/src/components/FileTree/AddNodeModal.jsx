@@ -140,7 +140,7 @@ export default function AddNodeModal({
               onClick={() => setActiveTab('file')}
               className={`flex-1 py-3 text-sm font-medium transition-colors ${
                 activeTab === 'file'
-                  ? 'text-cyan-600 border-b-2 border-cyan-600 bg-cyan-50/50'
+                  ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50/50'
                   : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -152,7 +152,7 @@ export default function AddNodeModal({
             onClick={() => setActiveTab('folder')}
             className={`flex-1 py-3 text-sm font-medium transition-colors ${
               activeTab === 'folder'
-                ? 'text-cyan-600 border-b-2 border-cyan-600 bg-cyan-50/50'
+                ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50/50'
                 : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -163,7 +163,7 @@ export default function AddNodeModal({
             onClick={() => setActiveTab('database')}
             className={`flex-1 py-3 text-sm font-medium transition-colors ${
               activeTab === 'database'
-                ? 'text-cyan-600 border-b-2 border-cyan-600 bg-cyan-50/50'
+                ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50/50'
                 : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -180,14 +180,14 @@ export default function AddNodeModal({
                   value={fileName}
                   onChange={(e) => setFileName(e.target.value)}
                   placeholder="新建表格.xlsx"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
                 />
               </div>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={handleCreateEmpty}
-                  className="px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2"
+                  className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                 >
                   创建空文件
                 </button>
@@ -215,11 +215,11 @@ export default function AddNodeModal({
                   value={folderName}
                   onChange={(e) => setFolderName(e.target.value)}
                   placeholder="新建文件夹"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
                 />
               </div>
               <div className="flex items-center gap-3 pt-2">
-                <button type="submit" className="px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2">
+                <button type="submit" className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
                   确定
                 </button>
                 <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg border border-slate-200 text-slate-700 text-sm hover:bg-slate-50">
@@ -237,7 +237,7 @@ export default function AddNodeModal({
                   value={dbForm.name}
                   onChange={(e) => setDbForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="在树中显示的名称"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
                 />
               </div>
               <div>
@@ -246,7 +246,7 @@ export default function AddNodeModal({
                   value={dbForm.host}
                   onChange={(e) => setDbForm((f) => ({ ...f, host: e.target.value }))}
                   placeholder="127.0.0.1 或域名"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
                   required
                 />
               </div>
@@ -259,7 +259,7 @@ export default function AddNodeModal({
                   value={dbForm.port}
                   onChange={(e) => setDbForm((f) => ({ ...f, port: e.target.value }))}
                   placeholder="3306"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
                 />
               </div>
               <div>
@@ -268,7 +268,7 @@ export default function AddNodeModal({
                   value={dbForm.dbname}
                   onChange={(e) => setDbForm((f) => ({ ...f, dbname: e.target.value }))}
                   placeholder="数据库名称"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
                   required
                 />
               </div>
@@ -278,7 +278,7 @@ export default function AddNodeModal({
                   value={dbForm.user}
                   onChange={(e) => setDbForm((f) => ({ ...f, user: e.target.value }))}
                   placeholder="登录用户名"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
                   required
                 />
               </div>
@@ -289,12 +289,12 @@ export default function AddNodeModal({
                   value={dbForm.password}
                   onChange={(e) => setDbForm((f) => ({ ...f, password: e.target.value }))}
                   placeholder="登录密码"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
                   autoComplete="off"
                 />
               </div>
               <div className="flex items-center gap-3 pt-2">
-                <button type="submit" className="px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2">
+                <button type="submit" className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
                   确定
                 </button>
                 <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg border border-slate-200 text-slate-700 text-sm hover:bg-slate-50">

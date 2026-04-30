@@ -148,7 +148,7 @@ export default function ConfigPage() {
             <button
               type="button"
               onClick={openAdd}
-              className="px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-700"
+              className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
             >
               添加模型
             </button>
@@ -175,7 +175,7 @@ export default function ConfigPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {list.map((row) => (
-                    <tr key={row.id} className="hover:bg-slate-50/50">
+                    <tr key={row.id} className="hover:bg-indigo-50/30 transition-colors duration-100">
                       <td className="py-2.5 px-4 text-slate-800">{row.name || '-'}</td>
                       <td className="py-2.5 px-4 text-slate-600 max-w-[120px] truncate" title={row.remark}>{row.remark || '-'}</td>
                       <td className="py-2.5 px-4 text-slate-600">{row.vendor || '-'}</td>
@@ -185,7 +185,7 @@ export default function ConfigPage() {
                       <td className="py-2.5 px-4 text-right text-slate-700">{row.price_per_1k != null ? row.price_per_1k : '-'}</td>
                       <td className="py-2.5 px-4 text-slate-600">{row.added_by || '-'}</td>
                       <td className="py-2.5 px-4 text-right">
-                        <button type="button" onClick={() => openEdit(row)} className="text-cyan-600 hover:text-cyan-700 mr-2">编辑</button>
+                        <button type="button" onClick={() => openEdit(row)} className="text-indigo-600 hover:text-indigo-700 mr-2">编辑</button>
                         <button type="button" onClick={() => handleDelete(row.id)} className="text-red-600 hover:text-red-700">删除</button>
                       </td>
                     </tr>
@@ -287,7 +287,7 @@ export default function ConfigPage() {
                 />
               </div>
               <div className="flex items-center gap-3 pt-2">
-                <button type="submit" disabled={submitLoading} className="px-4 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-700 disabled:opacity-50">
+                <button type="submit" disabled={submitLoading} className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50">
                   {submitLoading ? '保存中...' : '保存'}
                 </button>
                 <button type="button" onClick={closeModal} className="px-4 py-2 rounded-lg border border-slate-200 text-slate-700 text-sm hover:bg-slate-50">
