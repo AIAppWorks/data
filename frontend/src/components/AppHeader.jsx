@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 import StepIndicator from './StepIndicator/StepIndicator';
-import { getCurrentUserInfo } from '../utils/api';
+import { getCurrentUserInfo, isGuest } from '../utils/api';
+import { openLoginModal } from '../hooks/useAuth';
 
 /**
  * 全局顶部导航：Logo + 应用名 + 数据准备/洞察/可视化/营销 + 用户/登录
@@ -31,8 +32,13 @@ export default function AppHeader() {
   const handleLogout = () => {
     setDropdownOpen(false);
     window.localStorage.removeItem('token');
-    navigate('/', { replace: true });
-    window.location.reload();
+    window.localStorage.removeItem('is_guest');
+    // 重新获取游客 token
+    import('../hooks/useAuth').then(({ getGuestToken }) => {
+      getGuestToken().finally(() => {
+        window.dispatchEvent(new CustomEvent('auth-change'));
+      });
+    });
   };
 
   return (
@@ -123,6 +129,15 @@ export default function AppHeader() {
                 </div>
               )}
             </div>
+          ) : isGuest() ? (
+            <button
+              type="button"
+              onClick={() => openLoginModal()}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-md border border-slate-300 bg-white text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+            >
+              <span className="text-xs text-slate-400">游客</span>
+              <span className="text-slate-700">登录</span>
+            </button>
           ) : (
             <Link
               to="/login"

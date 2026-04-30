@@ -34,3 +34,11 @@ REDIRECT_AFTER_LOGIN = os.getenv("REDIRECT_AFTER_LOGIN", "https://datadeepinsigh
 # 登录态 JWT（GitHub 登录后颁发）
 JWT_SECRET = os.getenv("JWT_SECRET", "")
 JWT_EXPIRE_HOURS = int(os.getenv("JWT_EXPIRE_HOURS", "24"))
+
+# Email SMTP（邮箱注册/找回密码）
+SMTP_HOST = os.getenv("SMTP_HOST", "")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USER = os.getenv("SMTP_USER", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+SMTP_FROM_ADDR = os.getenv("SMTP_FROM_ADDR", "")
+SMTP_USE_TLS = os.getenv("SMTP_USE_TLS", "true").lower() == "true"

@@ -10,6 +10,7 @@ from app.routers import auth as auth_router
 from app.routers import chart as chart_router
 from app.routers import data_sources as data_sources_router
 from app.routers import databases as databases_router
+from app.routers import email_auth as email_auth_router
 from app.routers import event_log as event_log_router
 from app.routers import files as files_router
 from app.routers import insight as insight_router
@@ -43,6 +44,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router.router, prefix="/api")
+app.include_router(email_auth_router.router, prefix="/api")
 app.include_router(chart_router.router, prefix="/api")
 app.include_router(data_sources_router.router, prefix="/api")
 app.include_router(databases_router.router, prefix="/api")

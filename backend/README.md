@@ -10,7 +10,7 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ENV=dev PORT=8090 python run.py
 # 或
-uvicorn app.main:app --host 0.0.0.0 --port 8090
+uvicorn app.main:app --host 0.0.0.0 --port 8090 --reload
 ```
 
 ## 部署脚本 deploy.sh

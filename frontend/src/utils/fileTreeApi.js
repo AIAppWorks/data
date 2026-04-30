@@ -314,6 +314,8 @@ function contentToSimpleFormat(content) {
  */
 export async function saveFileContent(fileId, content) {
   if (!fileId || content == null) return;
+  const ok = await api.requireAuth();
+  if (!ok) return;
   const noNullRows = stripAllNullRowsFromContent(content);
   const strippedSheets = stripAllNullColumnsFromContent(noNullRows);
   const payload = contentToSimpleFormat(strippedSheets);
@@ -334,6 +336,8 @@ export async function initUserAndTree() {
  * 将当前前端树同步到后端 PUT /api/user/file-tree
  */
 export async function syncTreeToBackend(treeData) {
+  const ok = await api.requireAuth();
+  if (!ok) return;
   const apiTree = frontendTreeToApi(treeData);
   await api.updateFileTree(apiTree);
 }
@@ -344,6 +348,8 @@ export async function syncTreeToBackend(treeData) {
  * @param {Array} [content] - 可选，FortuneSheet 格式内容；不传则创建空文件
  */
 export async function createFileOnBackend(name, content) {
+  const ok = await api.requireAuth();
+  if (!ok) return null;
   let jsonContent = '{}';
   if (content && Array.isArray(content) && content.length > 0) {
     const payload = contentToSimpleFormat(content);
@@ -357,7 +363,8 @@ export async function createFileOnBackend(name, content) {
  * 删除文件（后端）
  */
 export async function deleteFileOnBackend(fileId) {
-  console.log("--")
+  const ok = await api.requireAuth();
+  if (!ok) return;
   await api.deleteFile(fileId);
 }
 

@@ -20,9 +20,25 @@ export function getToken() {
   }
 }
 
-/** 是否已登录（有 token） */
+/** 是否为游客 token */
+export function isGuest() {
+  try {
+    return typeof window !== 'undefined' ? window.localStorage.getItem('is_guest') === '1' : false;
+  } catch (_) {
+    return false;
+  }
+}
+
+/** 是否已登录（有 token 且非游客） */
 export function isLoggedIn() {
-  return !!getToken();
+  return !!getToken() && !isGuest();
+}
+
+/** 需要登录时弹出登录模态框，返回 Promise<boolean> */
+export async function requireAuth() {
+  if (isLoggedIn()) return true;
+  const { openLoginModal } = await import('../hooks/useAuth');
+  return openLoginModal();
 }
 
 /** 401 时清除 token 并跳转登录页（避免在登录页自身请求 401 时循环跳转） */
@@ -263,6 +279,8 @@ export async function updateFileTree(fileTree) {
  * 响应：{ id } 或 data 中含 id，返回该 id 供文件树节点 data_source_id 使用
  */
 export async function createDataSource(type, config) {
+  const ok = await requireAuth();
+  if (!ok) return null;
   const data = await request('POST', 'data-sources', { type, config });
   const id = data?.id ?? data?.data_source_id ?? data;
   if (id == null) throw new Error('添加数据源接口未返回 id');
@@ -351,6 +369,8 @@ export async function deleteFile(fileId) {
  * 对指定文件数据做自然语言问答 POST /api/insight/chat，请求体仅 file_id, question
  */
 export async function insightChat(fileId, question) {
+  const ok = await requireAuth();
+  if (!ok) return null;
   return request('POST', 'insight/chat', {
     file_id: String(fileId),
     question: String(question).trim(),
@@ -371,5 +391,34 @@ export async function insightChat(fileId, question) {
  * @returns {Promise<{ categories: string[], series: { name: string, data: number[] }[] }>} 响应 data，详见 docs/chart-series-api.md
  */
 export async function getChartSeries(payload) {
+  const ok = await requireAuth();
+  if (!ok) return null;
   return request('POST', 'chart/series', payload);
+}
+
+// ---------- 5. 邮箱认证（注册、登录、找回密码） ----------
+
+/** 邮箱注册并登录：邮箱 + 密码直接注册，返回 JWT token */
+export async function emailRegister(email, password) {
+  return request('POST', 'auth/email/register', { email, password });
+}
+
+/** 邮箱 + 密码登录，返回 JWT token */
+export async function emailLogin(email, password) {
+  return request('POST', 'auth/email/login', { email, password });
+}
+
+/** 请求密码重置验证码 */
+export async function passwordResetRequest(email) {
+  return request('POST', 'auth/password/reset/request', { email });
+}
+
+/** 验证密码重置验证码，返回 reset_token */
+export async function passwordResetVerify(email, code) {
+  return request('POST', 'auth/password/reset/verify', { email, code });
+}
+
+/** 确认密码重置：使用 reset_token 设置新密码 */
+export async function passwordResetConfirm(email, resetToken, newPassword) {
+  return request('POST', 'auth/password/reset/confirm', { email, reset_token: resetToken, new_password: newPassword });
 }

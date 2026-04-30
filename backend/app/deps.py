@@ -19,5 +19,7 @@ def get_current_user(request: Request) -> dict:
 
 
 def current_user_id(payload: dict) -> str:
-    """从 JWT payload 取当前用户 id（与 users.user_id 一致，GitHub 登录时为 str(github_id)）。"""
+    """从 JWT payload 取当前用户 id。邮箱登录时 payload 中有 user_id，GitHub 登录时为 str(github_id)。"""
+    if "user_id" in payload:
+        return payload["user_id"]
     return (str(payload.get("github_id", "")) or payload.get("login", "") or "").strip()

@@ -169,6 +169,45 @@ def github_callback(code: str | None = None):
 
 
 # ======================
+# Guest session: anonymous browsing
+# ======================
+
+@router.post("/guest")
+def guest_session():
+    """创建匿名游客用户，返回 JWT token（24h 过期）。"""
+    import uuid as _uuid
+
+    guest_id = f"guest_{_uuid.uuid4().hex[:16]}"
+    uid = guest_id
+    now = datetime.utcnow()
+
+    with Session(engine) as session:
+        new_user = User(
+            user_id=uid,
+            username=f"游客-{guest_id[-6:]}",
+            file_tree="[]",
+            github_id=None,
+            html_url=None,
+            avatar=None,
+        )
+        session.add(new_user)
+        session.commit()
+
+    payload = {
+        "github_id": guest_id,
+        "login": f"游客-{guest_id[-6:]}",
+        "name": "游客",
+        "avatar": None,
+        "is_guest": True,
+        "exp": now + timedelta(hours=JWT_EXPIRE_HOURS),
+    }
+
+    token = jwt.encode(payload, JWT_SECRET, algorithm="HS256")
+
+    return JSONResponse({"token": token, "is_guest": True})
+
+
+# ======================
 # Step 6: 获取当前用户
 # ======================
 

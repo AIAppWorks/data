@@ -6,6 +6,7 @@ import DataInsightStep from '../DataInsightStep/DataInsightStep';
 import VisualizeStep from '../VisualizeStep/VisualizeStep';
 import PublishStep from '../PublishStep/PublishStep';
 import MarketingStep from '../MarketingStep/MarketingStep';
+import { openLoginModal, isGuestToken } from '../../hooks/useAuth';
 
 import LeftPanel from './LeftPanel';
 import { barBasic, barLabelRotation } from '../../utils/BarOption';
@@ -193,6 +194,35 @@ export default function UploadPage() {
         />
 
         <div className="flex-1 min-w-0 flex flex-col overflow-hidden border border-slate-200 rounded-xl shadow-sm bg-white">
+          {treeData.length === 0 && !treeLoading ? (
+            <div className="flex-1 flex items-center justify-center p-8">
+              <div className="max-w-md text-center">
+                <div className="mb-4">
+                  <svg className="w-16 h-16 mx-auto text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                  </svg>
+                </div>
+                <h2 className="text-lg font-medium text-slate-700 mb-2">
+                  {isGuestToken() ? '欢迎体验 DataDeepInsight' : '暂无文件'}
+                </h2>
+                <p className="text-sm text-slate-500 mb-4">
+                  {isGuestToken()
+                    ? '您当前以游客身份浏览，登录后可上传文件、使用 AI 洞察分析和保存数据'
+                    : '请上传 Excel 文件或新建文件开始分析'}
+                </p>
+                {isGuestToken() && (
+                  <button
+                    type="button"
+                    onClick={() => openLoginModal()}
+                    className="px-5 py-2 rounded-lg bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-700 transition-colors"
+                  >
+                    立即登录
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <>
           <div style={stepPanelStyle(1)} className="h-full overflow-hidden">
             <DataPreparationStep
               treeData={treeData}
@@ -216,6 +246,8 @@ export default function UploadPage() {
           <div style={stepPanelStyle(4)} className="h-full overflow-hidden">
             <MarketingStep />
           </div>
+            </>
+          )}
         </div>
       </main>
     </div>
